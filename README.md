@@ -199,6 +199,6 @@ Para cambiar algo, empieza por [CONTRIBUTING.md](CONTRIBUTING.md): cómo montar 
 
 El motor es [LightRAG](https://github.com/HKUDS/LightRAG), del Data Intelligence Lab de la Universidad de Hong Kong. Si lo usas en una investigación, cita [su artículo](https://arxiv.org/abs/2410.05779). Este proyecto es independiente y no está respaldado por sus autores.
 
-Las fotos usan el ejemplo de F1 de este repositorio, con Qwen3-4B y bge-m3 en local.
+Las fotos usan el ejemplo de F1 de este repositorio, con dos modelos en local: bge-m3 para los embeddings y Qwen3-4B para la respuesta. Las entidades de los tres documentos estaban preparadas.
 
 [Licencia MIT](LICENSE), la misma que LightRAG.
