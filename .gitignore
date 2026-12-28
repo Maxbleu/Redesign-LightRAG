@@ -1,0 +1,41 @@
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Cachés y registros
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+*.log
+*.log.*
+
+# Lo que crea el servidor al ejecutarse desde aquí
+/data/
+/inputs/
+/rag_storage/
+/prompts/
+/tokenizers/
+/spacy_models/
+/parse_output/
+lightrag/evaluation/results/
+
+# Interfaz: dependencias y resultado de `bun run build`
+node_modules/
+/lightrag/api/webui/
+
+# Editores y sistema
+.idea/
+.vscode/
+.DS_Store
