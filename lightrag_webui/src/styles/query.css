@@ -1,0 +1,256 @@
+/* Consulta. */
+/* seis modos: en una fila, en dos de tres o en tres de dos */
+.modes {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      max(140px, min((916px - 100%) * 999, 100% / 3 - 6px), min((454px - 100%) * 999, 50% - 4px)),
+      1fr
+    )
+  );
+}
+.modes label {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  cursor: pointer;
+}
+.modes label:hover {
+  border-color: var(--ctl);
+}
+.modes label.on {
+  border-color: var(--fg);
+  box-shadow: 0 0 0 1px var(--fg);
+}
+.modes input[type='radio'] {
+  width: 16px;
+  height: 16px;
+}
+.bubble {
+  align-self: flex-end;
+  max-width: 82%;
+  padding: 10px 14px;
+  border: 1px solid var(--bd);
+  border-radius: 14px 14px 4px 14px;
+  background: var(--mute);
+  font-size: 14.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+.answer .mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--pri);
+  color: var(--pfg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.refs {
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--mfg);
+  overflow-wrap: anywhere;
+}
+.md {
+  overflow-wrap: anywhere;
+}
+.md > :first-child {
+  margin-top: 0;
+}
+.md > :last-child {
+  margin-bottom: 0;
+}
+.md p,
+.md ul,
+.md ol,
+.md pre,
+.md table,
+.md blockquote {
+  margin: 0 0 10px;
+}
+.md ul {
+  padding-left: 20px;
+  list-style: disc;
+}
+.md ol {
+  padding-left: 22px;
+  list-style: decimal;
+}
+.md li {
+  margin: 2px 0;
+}
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  margin: 16px 0 6px;
+  font: 600 15px/1.35 var(--font);
+}
+.md a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--mute);
+}
+.md pre {
+  padding: 12px 14px;
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  background: var(--mute);
+  overflow: auto;
+}
+.md pre code {
+  padding: 0;
+  background: none;
+}
+.md blockquote {
+  padding-left: 12px;
+  border-left: 2px solid var(--bd);
+  color: var(--mfg);
+}
+.md table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.md th,
+.md td {
+  padding: 6px 10px;
+  border: 1px solid var(--bd);
+  text-align: left;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tabs button {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mfg);
+  font: 500 13px/1 var(--font);
+  cursor: pointer;
+}
+.tabs button:hover {
+  color: var(--fg);
+}
+.tabs button[aria-selected='true'] {
+  border-color: var(--ctl);
+  background: var(--mute);
+  color: var(--fg);
+}
+.card.retrieved {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+.retrieved .data {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.retrieved .drawing {
+  flex: 0 1 280px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+@media (max-width: 700px) {
+  .retrieved .drawing {
+    flex: 1 1 100%;
+  }
+}
+.tbl-wrap.scroll {
+  max-height: 380px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.tbl-wrap.scroll thead th {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  z-index: 1;
+}
+.history {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  min-height: 48px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--bd);
+}
+.history li:last-child {
+  border-bottom: 0;
+}
+.history .grow {
+  flex: 1 1 200px;
+  overflow-wrap: anywhere;
+}
+.composer {
+  margin-top: auto;
+  position: sticky;
+  bottom: 16px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--ctl);
+  border-radius: 14px;
+  background: var(--bg);
+  /* la segunda, sin difuminar, tapa lo que asoma por debajo al desplazar la página */
+  box-shadow:
+    var(--shd),
+    0 30px 0 var(--bg);
+}
+.composer textarea {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 0;
+  resize: none;
+  background: transparent;
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.composer textarea:focus-visible {
+  outline: none;
+}
+.composer:focus-within {
+  border-color: var(--fg);
+}

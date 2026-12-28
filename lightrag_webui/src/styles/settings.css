@@ -1,0 +1,197 @@
+/* Ajustes. */
+.save-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.save-bar .grow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mfg);
+  font-size: 13.5px;
+}
+.save-bar.pending {
+  position: sticky;
+  bottom: 12px;
+  z-index: 4;
+  margin: 0 -14px;
+  padding: 9px 13px;
+  border: 1px solid var(--ctl);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shd);
+}
+.save-bar.pending .grow {
+  color: var(--fg);
+  font-weight: 500;
+}
+.gr-aside .pair.pending {
+  position: sticky;
+  bottom: 12px;
+  z-index: 4;
+  margin: 0 -10px;
+  padding: 9px;
+  border: 1px solid var(--ctl);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shd);
+}
+/* en el móvil, el texto arriba y los botones repartidos debajo */
+@media (max-width: 620px) {
+  .save-bar .grow {
+    flex: 1 0 100%;
+  }
+  .save-bar .btn {
+    flex: 1 1 auto;
+  }
+}
+.toasts {
+  position: fixed;
+  right: calc(var(--aside, 0px) + 16px);
+  bottom: 16px;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+}
+/* donde no tapen botones: al lado del panel lateral, o encima de él si los botones están en la barra de guardar */
+@media (min-width: 1001px) {
+  .gr:has(.gr-aside, .graph-aside) .toasts {
+    --aside: 340px;
+  }
+  .gr:has(.gr-aside.wide) .toasts {
+    --aside: 380px;
+  }
+  .gr:has(.endpoint-aside) .toasts {
+    --aside: 420px;
+  }
+  .gr:has(.save-bar) .toasts {
+    --aside: 0px;
+    width: 308px;
+  }
+}
+.gr:has(.stage .ask) .toasts {
+  bottom: 88px;
+}
+@media (max-width: 1000px) {
+  .gr:has(.save-bar.pending) .toasts {
+    bottom: 112px;
+  }
+}
+@media (max-width: 620px) {
+  .gr:has(.save-bar.pending) .toasts {
+    bottom: 190px;
+  }
+}
+.checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.checks li {
+  display: flex;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.checks svg {
+  margin-top: 2px;
+}
+.steps {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+.type-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border-radius: 16px;
+  border: 1px solid var(--ctl);
+  background: var(--bg);
+}
+.type-chip.on {
+  background: var(--mute);
+  border-color: var(--fg);
+}
+.type-chip button {
+  height: 30px;
+  padding: 0 0 0 12px;
+  border: 0;
+  background: none;
+  font: 500 13px/1 var(--font);
+  cursor: pointer;
+}
+.type-chip button + button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  padding: 0;
+  color: var(--mfg);
+  border-radius: 0 16px 16px 0;
+}
+.type-chip button + button:hover {
+  color: var(--fg);
+}
+.type-add {
+  width: 140px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 16px;
+  border: 1px dashed var(--ctl);
+  background: transparent;
+  font-size: 13px;
+}
+.tbl.spaces .badge {
+  height: 26px;
+  font-weight: 500;
+}
+.tbl.spaces .badge.danger {
+  border-color: var(--dng);
+}
+.tbl.spaces .about {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+}
+.tbl.spaces td:nth-child(4) {
+  font-size: 13px;
+}
+.tbl.spaces td:nth-child(4) span {
+  white-space: nowrap;
+}
+@media (min-width: 1148px) and (max-width: 1399px) {
+  .tbl.spaces td:nth-child(4) span {
+    white-space: normal;
+  }
+}
+.tbl.tables th,
+.tbl.tables td {
+  padding-left: 0;
+}
+.tbl.tables tbody th {
+  width: 56%;
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.tbl.tables td {
+  font-size: 13px;
+}
+.tbl.tables td.r {
+  padding-right: 0;
+  white-space: nowrap;
+}

@@ -1,0 +1,74 @@
+/* Filas de conexión y tablas cuando falta sitio. */
+.conn-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  container: conn / inline-size;
+}
+.conn-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  background: var(--bg);
+}
+.conn-row .c-ic {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--mute);
+  border: 1px solid var(--bd);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.conn-row .c-txt {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+.conn-row .c-chip {
+  flex: 0 0 132px;
+  display: flex;
+  justify-content: flex-end;
+}
+.conn-row .c-act {
+  flex: 0 0 196px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+/* si no caben en la misma línea, los botones bajan y se alinean con el texto */
+@container conn (max-width: 629px) {
+  .conn-row .c-act {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    padding-left: 54px;
+  }
+  .conn-row .c-act > .btn.ghost:first-child {
+    margin-left: -13px;
+  }
+}
+@media (max-width: 700px) {
+  .conn-row .c-txt {
+    flex-basis: calc(100% - 54px);
+  }
+  .conn-row .c-chip,
+  .conn-row .c-act {
+    flex: 1 1 100%;
+    justify-content: flex-start;
+    padding-left: 54px;
+  }
+  .gr .hide-sm {
+    display: none !important;
+  }
+}
+.gr .tbl td > .inline {
+  flex-wrap: nowrap;
+}

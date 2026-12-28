@@ -1,0 +1,51 @@
+/* Tablas. */
+.tbl-wrap {
+  overflow-x: auto;
+  position: relative;
+}
+.tbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.tbl th,
+.tbl td {
+  padding: 10px;
+  border-bottom: 1px solid var(--bd);
+  vertical-align: middle;
+  text-align: left;
+}
+.tbl thead th {
+  padding: 8px 10px;
+  font: 500 12.5px/1.2 var(--font);
+  color: var(--mfg);
+  white-space: nowrap;
+}
+.tbl tbody th {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.tbl td {
+  font-size: 13.5px;
+}
+.tbl tbody tr:last-child th,
+.tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+.tbl .r {
+  text-align: right;
+}
+.tbl tr.sel th,
+.tbl tr.sel td {
+  background: var(--hib);
+}
+.tbl input[type='checkbox'],
+.gr input[type='checkbox'],
+.gr input[type='radio'] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--fg);
+  cursor: pointer;
+  flex: none;
+}

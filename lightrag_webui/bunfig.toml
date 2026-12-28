@@ -1,0 +1,3 @@
+[test]
+# React y Testing Library necesitan que el DOM exista antes de cargarse.
+preload = ["./src/test/happydom.ts"]

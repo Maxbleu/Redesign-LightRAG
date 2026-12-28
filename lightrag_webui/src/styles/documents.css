@@ -1,0 +1,212 @@
+/* Documentos. */
+.drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1 0 auto;
+  padding: 20px 16px;
+  border: 1.5px dashed var(--ctl);
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+}
+.drop:hover,
+.drop.over-it {
+  border-color: var(--fg);
+}
+.drop.over-it {
+  background: var(--hib);
+}
+.drop:focus-within {
+  outline: 2px solid var(--hi);
+  outline-offset: 2px;
+}
+.drop .small {
+  max-width: 44ch;
+}
+.sent {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 168px;
+  overflow-y: auto;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+.sent li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+.doc-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.2fr) minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.doc-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.list-card {
+  padding: 12px 12px 14px;
+  gap: 12px;
+  container: list / inline-size;
+}
+.selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 8px 8px 14px;
+  border: 1px solid var(--ctl);
+  border-radius: 10px;
+  background: var(--mute);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.tbl.docs {
+  min-width: 500px;
+}
+.tbl.docs td,
+.tbl.docs tbody th {
+  height: 56px;
+}
+.tbl.docs tbody th {
+  max-width: 0;
+}
+.tbl.docs .below {
+  display: none;
+}
+.tbl .check {
+  width: 38px;
+  padding-right: 2px;
+}
+.tbl .check input {
+  display: block;
+}
+.tbl .acts {
+  width: 126px;
+}
+.tbl .acts > div {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.tbl .acts .slot {
+  flex: none;
+  width: 34px;
+}
+.doc-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.doc-name:hover > :first-child {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.doc-name .mono {
+  font-weight: 400;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.excerpt {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 8;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.pair .wide {
+  grid-column: 1 / -1;
+}
+pre.code.plain {
+  font-family: var(--font);
+  font-size: 13.5px;
+}
+.card:has(> .doc-filters) {
+  container: list / inline-size;
+}
+@container list (max-width: 760px) {
+  .doc-filters {
+    grid-template-columns: 1fr 1.6fr 1fr;
+  }
+  .doc-filters > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+@container list (max-width: 760px) {
+  .tbl.docs .acts {
+    width: 84px;
+  }
+  .tbl.docs .acts .see {
+    display: none;
+  }
+  .tbl.docs .mono {
+    font-size: 11.5px;
+  }
+}
+@container list (max-width: 690px) {
+  .tbl.docs :is(th, td):nth-child(5) {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .doc-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .doc-filters > :nth-child(3) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .tbl.docs {
+    min-width: 0;
+  }
+  .tbl.docs .mono {
+    display: none;
+  }
+  .tbl .acts,
+  .tbl.docs .acts {
+    width: 48px;
+  }
+  .tbl .acts :is(.see, .redo) {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .tbl.docs :is(th, td):nth-child(3) {
+    display: none;
+  }
+  .tbl.docs .below {
+    display: block;
+    margin-top: 4px;
+    font-weight: 400;
+  }
+}

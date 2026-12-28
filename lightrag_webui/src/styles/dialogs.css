@@ -1,0 +1,59 @@
+/* Diálogos, menús y avisos. */
+.gr-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8vh 16px 16px;
+  z-index: 60;
+  overflow: auto;
+}
+.gr-dialog {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg);
+  border: 1px solid var(--ctl);
+  border-radius: 14px;
+  box-shadow: var(--shd);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.gr-dialog.wide {
+  max-width: 680px;
+}
+.gr-popover {
+  position: absolute;
+  z-index: 45;
+  background: var(--bg);
+  border: 1px solid var(--ctl);
+  border-radius: 12px;
+  box-shadow: var(--shd);
+  padding: 6px;
+  min-width: 260px;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+.menu-item:hover,
+.menu-item[aria-current='true'] {
+  background: var(--mute);
+}
+.menu-sep {
+  height: 1px;
+  background: var(--bd);
+  margin: 6px 0;
+}

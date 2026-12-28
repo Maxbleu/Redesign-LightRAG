@@ -1,0 +1,50 @@
+/* Colores de los dos temas. Todo lo demás los usa por su nombre. */
+:root,
+[data-gr-theme='dark'] {
+  --bg: #09090b;
+  --fg: #fafafa;
+  --panel: #18181b;
+  --pa: rgba(24, 24, 27, 0.94);
+  --mute: #27272a;
+  --mfg: #a1a1aa;
+  --bd: #27272a;
+  --ctl: #6b6b74;
+  --pri: #fafafa;
+  --pfg: #18181b;
+  --hi: #f57f17;
+  --hit: #f57f17;
+  --hib: rgba(245, 127, 23, 0.16);
+  --dng: #ea8686;
+  --edge: #71717a;
+  --drv: #3b82f6;
+  --con: #d8b4fe;
+  --cir: #67e8f9;
+  --halo: rgba(250, 250, 250, 0.045);
+  --halos: rgba(250, 250, 250, 0.3);
+  --shd: 0 10px 30px rgba(0, 0, 0, 0.55);
+  color-scheme: dark;
+}
+[data-gr-theme='light'] {
+  --bg: #ffffff;
+  --fg: #09090b;
+  --panel: #fafafa;
+  --pa: rgba(255, 255, 255, 0.96);
+  --mute: #f4f4f5;
+  --mfg: #63636b;
+  --bd: #e4e4e7;
+  --ctl: #8a8a93;
+  --pri: #18181b;
+  --pfg: #fafafa;
+  --hi: #d9670a;
+  --hit: #b45309;
+  --hib: rgba(217, 103, 10, 0.12);
+  --dng: #b41d1d;
+  --edge: #8f8f98;
+  --drv: #1d4ed8;
+  --con: #9333ea;
+  --cir: #0e7490;
+  --halo: rgba(9, 9, 11, 0.035);
+  --halos: rgba(9, 9, 11, 0.32);
+  --shd: 0 10px 30px rgba(0, 0, 0, 0.14);
+  color-scheme: light;
+}
