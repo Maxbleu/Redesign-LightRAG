@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Dudas sobre el motor LightRAG
+    url: https://github.com/HKUDS/LightRAG/discussions
+    about: Preguntas sobre cómo extrae, guarda o recupera LightRAG, que no dependen de esta aplicación.

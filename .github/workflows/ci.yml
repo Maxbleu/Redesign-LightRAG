@@ -1,0 +1,120 @@
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un cambio nuevo en una propuesta cancela las pruebas del anterior.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  # La misma versión que el Dockerfile: con otra, uv puede escribir uv.lock de distinta forma.
+  UV_VERSION: "0.13.7"
+
+jobs:
+  servidor:
+    name: Servidor
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.12"
+          enable-cache: true
+      - name: Formato y errores comunes
+        run: |
+          uvx ruff@0.15.17 check
+          uvx ruff@0.15.17 format --check
+      - name: Dependencias
+        run: uv sync --locked --extra api --extra offline-storage --extra offline-llm --extra pytest
+      - name: Pruebas
+        run: uv run --no-sync pytest tests -m offline -q --tb=short
+
+  postgres:
+    name: Servidor con Postgres
+    runs-on: ubuntu-latest
+    services:
+      db:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: lightrag
+          POSTGRES_PASSWORD: lightrag
+          POSTGRES_DB: lightrag_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U lightrag -d lightrag_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: lightrag
+      POSTGRES_PASSWORD: lightrag
+      POSTGRES_DATABASE: lightrag_test
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: ${{ env.UV_VERSION }}
+          python-version: "3.12"
+          enable-cache: true
+      - name: Dependencias
+        run: uv sync --locked --extra app --extra pytest
+      - name: Pruebas
+        run: >-
+          uv run --no-sync pytest -m pg_smoke --run-integration -q --tb=short
+          tests/kg/pgtable_impl tests/kg/postgres_impl
+
+  interfaz:
+    name: Interfaz
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: lightrag_webui
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: "1.4.5"
+      - run: bun install --frozen-lockfile
+      - name: Tipos, ESLint, formato y pruebas
+        run: bun run check
+      - name: Compilación
+        run: bun run build
+
+  docker:
+    name: Docker Compose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Variables, como dice el README
+        run: |
+          cp .env.example .env
+          sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=$(openssl rand -hex 32)/" .env
+          sed -i "s/^APP_SECRET=.*/APP_SECRET=$(openssl rand -hex 32)/" .env
+      - name: Construir y arrancar
+        run: docker compose up --detach --build --wait --wait-timeout 300
+      - name: Responden la API y la interfaz
+        run: |
+          curl --fail --silent --show-error http://localhost:9621/health
+          curl --fail --silent --show-error --output /dev/null http://localhost:9621/webui/
+      - name: Registro, si algo ha fallado
+        if: failure()
+        run: docker compose logs

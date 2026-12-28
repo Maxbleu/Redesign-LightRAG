@@ -1,0 +1,43 @@
+name: Algo no funciona
+description: Un fallo de la aplicación o de la instalación
+labels: [bug]
+body:
+  - type: textarea
+    id: que_pasa
+    attributes:
+      label: Qué pasa
+      description: Qué esperabas y qué ha ocurrido. Una captura ayuda mucho.
+    validations:
+      required: true
+  - type: textarea
+    id: pasos
+    attributes:
+      label: Cómo se repite
+      placeholder: |
+        1. Abro Grafo…
+        2. Pulso…
+        3. Aparece…
+    validations:
+      required: true
+  - type: dropdown
+    id: instalacion
+    attributes:
+      label: Dónde lo tienes instalado
+      options:
+        - Docker Compose
+        - Railway
+        - Otro servidor con Docker
+        - Sin Docker
+    validations:
+      required: true
+  - type: input
+    id: modelos
+    attributes:
+      label: Proveedor y modelos
+      placeholder: "OpenAI · el modelo de lenguaje y el de embeddings"
+  - type: textarea
+    id: registro
+    attributes:
+      label: Registro
+      description: Lo que sale en `docker compose logs app`. Quita antes las claves y las contraseñas.
+      render: text
