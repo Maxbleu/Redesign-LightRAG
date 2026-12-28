@@ -1,0 +1,15 @@
+# Solo entra en la imagen lo que usa el Dockerfile. Lo demás, y sobre todo cualquier .env, se queda fuera.
+*
+!docker-entrypoint.sh
+!lightrag/
+!lightrag-cli/
+!lightrag_webui/
+!pyproject.toml
+!uv.lock
+
+**/.env*
+**/*.log
+**/__pycache__
+**/*.egg-info
+**/node_modules
+lightrag/api/webui
