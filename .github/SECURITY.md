@@ -1,6 +1,6 @@
 # Seguridad
 
-Si encuentras un fallo de seguridad, no lo cuentes en una *issue* pública. Avisa en privado desde la pestaña **Security** del repositorio, con **Report a vulnerability**.
+Si encuentras un fallo de seguridad, no lo cuentes en una *issue* pública. Avisa en privado desde la pestaña **Security** del repositorio, con **Report a vulnerability**. Si ese botón no aparece, abre una *issue* que solo diga que has encontrado un fallo, sin explicarlo, y te diremos por dónde contarlo.
 
 Di qué versión usas, cómo se repite y qué se puede llegar a hacer con él.
 

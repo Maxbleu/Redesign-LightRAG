@@ -32,7 +32,7 @@ Si usas `pre-commit`, `uvx pre-commit install` repasa el formato en cada *commit
 ## Antes de enviar un cambio
 
 ```bash
-uv run pytest tests               # servidor
+uv run pytest tests -n auto       # servidor
 uvx ruff check && uvx ruff format # errores comunes y formato de Python
 
 cd lightrag_webui && bun run check   # tipos, ESLint, formato y pruebas de la interfaz

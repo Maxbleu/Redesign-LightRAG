@@ -38,7 +38,7 @@ jobs:
       - name: Dependencias
         run: uv sync --locked --extra api --extra offline-storage --extra offline-llm --extra pytest
       - name: Pruebas
-        run: uv run --no-sync pytest tests -m offline -q --tb=short
+        run: uv run --no-sync pytest tests -m offline -n auto -q --tb=short
 
   postgres:
     name: Servidor con Postgres
